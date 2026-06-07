@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Teleprompter</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#000;--surface:rgba(77,77,77,0.12);--surface-hover:rgba(77,77,77,0.22);--charcoal:#4d4d4d;--accent:#6d071a;--accent-hover:#8a0922;--accent-bg:rgba(109,7,26,0.18);--accent-glow:rgba(109,7,26,0.35);--text:#f0e6d3;--text-muted:#888078;--border:rgba(77,77,77,0.25);--radius:8px;--radius-sm:5px;--font:'SF Pro Display','Geist Sans','Helvetica Neue',system-ui,-apple-system,sans-serif;--touch:48px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{--bg:#000;--surface:rgba(77,77,77,0.12);--surface-hover:rgba(77,77,77,0.22);--charcoal:#4d4d4d;--accent:#6d071a;--accent-hover:#8a0922;--accent-bg:rgba(109,7,26,0.18);--accent-glow:rgba(109,7,26,0.35);--text:#f0e6d3;--text-muted:#888078;--border:rgba(77,77,77,0.25);--radius:8px;--radius-sm:5px;--font:'SF Pro Display','Geist Sans','Helvetica Neue',system-ui,-apple-system,sans-serif;--touch:48px}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;font-family:inherit;border:none;outline:none;background:none;color:inherit;min-height:var(--touch)}
 input,textarea{font-family:inherit;outline:none;border:none;background:transparent;color:var(--text)}
@@ -22,7 +22,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 ::selection{background:var(--accent);color:var(--text)}
 
 /* ── Views ── */
-.view{display:none;height:100%;width:100%;position:absolute;top:0;left:0;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease;padding-top:var(--sat)}
+.view{display:none;height:100%;width:100%;position:absolute;top:0;left:0;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
 .view.active{display:flex;opacity:1;transform:translateY(0)}
 
 /* ── Toast ── */
@@ -37,7 +37,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(24px)}}
 
 /* ── Library ── */
-#library{flex-direction:column;padding:32px;padding-top:calc(32px + var(--sat))}
+#library{flex-direction:column;padding:32px}
 #library .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-shrink:0;gap:12px}
 #library .header-left{display:flex;align-items:baseline;gap:10px;min-width:0}
 #library .header h1{font-size:20px;font-weight:500;letter-spacing:-0.01em;color:var(--text);text-transform:uppercase;letter-spacing:0.08em;opacity:0.8}
@@ -104,7 +104,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #progress-bar .fill{height:100%;background:var(--accent);width:0%;transition:width .15s ease}
 
 /* Controls */
-#controls{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.6) 15%,rgba(0,0,0,0.95));padding:40px 28px 14px 28px;padding-bottom:calc(14px + var(--sab));opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+#controls{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.6) 15%,rgba(0,0,0,0.95));padding:40px 28px 14px 28px;opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 #controls.visible{opacity:1;transform:translateY(0);pointer-events:auto}
 #controls .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #controls .row.top{margin-bottom:10px}
@@ -126,7 +126,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .tool-btn{padding:7px 10px;border-radius:var(--radius-sm);font-size:11px;color:var(--text-muted);transition:color .2s;min-height:var(--touch);display:inline-flex;align-items:center;gap:4px}
 .tool-btn:hover{color:var(--text)}
 kbd{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:14px;padding:0 3px;border-radius:2px;background:rgba(255,255,255,0.06);font:8px/1 monospace;color:var(--text-muted);opacity:0.5}
-#status-bar{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px 24px;padding-bottom:calc(8px + var(--sab));font-size:10px;color:var(--text-muted);flex-shrink:0;background:rgba(0,0,0,0.8);border-top:1px solid var(--border)}
+#status-bar{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px 24px;font-size:10px;color:var(--text-muted);flex-shrink:0;background:rgba(0,0,0,0.8);border-top:1px solid var(--border)}
 #controls-hint{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-muted);opacity:0;transition:opacity .5s ease;pointer-events:none;white-space:nowrap;text-align:center;letter-spacing:0.04em;text-transform:uppercase}
 #controls-hint.show{opacity:0.5}
 
@@ -149,11 +149,11 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:16px
   #editor .editor-footer{padding:8px 16px;gap:10px}
   #prompter-text{padding:32px 28px 30vh 28px;font-size:28px}
   #reading-guide{left:20px;right:20px}
-  #controls{padding:32px 16px 10px 16px;padding-bottom:calc(10px + var(--sab))}
+  #controls{padding:32px 16px 10px 16px}
   #controls .row.top{gap:8px}
   .speed-group{min-width:90px;max-width:140px}
   .size-group{display:none}
-  #status-bar{padding:6px 16px;padding-bottom:calc(6px + var(--sab));gap:12px;font-size:9px}
+  #status-bar{padding:6px 16px;gap:12px;font-size:9px}
   .btn-play{width:46px;height:46px;min-height:46px;font-size:16px}
 }
 @media(max-width:480px){
@@ -165,9 +165,9 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:16px
 }
 @media(orientation:landscape) and (max-height:480px){
   #prompter-text{padding:12px 40px 18vh 40px;font-size:18px;line-height:1.5}
-  #controls{padding:16px 16px 6px 16px;padding-bottom:calc(6px + var(--sab))}
+  #controls{padding:16px 16px 6px 16px}
   #controls .row.top{margin-bottom:4px}
-  #status-bar{padding:3px 16px;padding-bottom:calc(3px + var(--sab))}
+  #status-bar{padding:3px 16px}
   .btn-play{width:36px;height:36px;min-height:36px;font-size:13px}
   #reading-guide{top:30%}
 }
